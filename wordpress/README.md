@@ -1,9 +1,12 @@
 # Christmas closure pop-up — cygnethousedentalstudio.co.uk
 
 `christmas-closure-popup.html` is a site-wide pop-up for the practice's
-Christmas closure. It is one self-contained snippet (HTML + CSS + JS): no
-plugin of its own, no external fonts or scripts, nothing stored but a "closed
-it already" flag for the visit.
+Christmas closure: the approved poster, rebuilt as a live pop-up so the
+WhatsApp and phone numbers can be tapped. It is one self-contained snippet
+(HTML + CSS + JS) with the new logo and the poster's pine sprigs embedded, so
+there is nothing to upload. The poster's typefaces (Playfair Display,
+Montserrat) load from Google Fonts only when the pop-up actually opens; the
+only thing stored is a "closed it already" flag for the visit.
 
 It **shows itself on a timer**: from **3pm Wed 23 Dec 2026** (the practice's
 last hour) until **9am Mon 4 Jan 2027** (reopening) — but only once
@@ -13,8 +16,10 @@ the preview link does.
 What it does: enquiries go to WhatsApp 07822 002780 with a message already
 started; the three on-call practices are click-to-call, and the one on call
 today is highlighted automatically. It closes with ×, Esc or a click outside,
-and stays closed for the rest of that visit. Two columns on laptops (so the
-emergency numbers are never below the fold), one column on phones.
+and stays closed for the rest of that visit. It keeps the poster's portrait
+layout: on a laptop it is scaled down to fit the screen (never below 80%, so
+the small print stays readable) and whatever is left scrolls; on a phone it
+is full size and scrolls, like the poster would.
 
 ## Install (WordPress, ~10 minutes)
 
@@ -24,21 +29,18 @@ emergency numbers are never below the fold), one column on phones.
    Elementor Pro, *Elementor → Custom Code* (location `</body> - End`) works
    too. Otherwise: Plugins → Add New → search **WPCode** ("Insert Headers and
    Footers + Custom Code Snippets") → Install → Activate.
-3. **Upload the new logo** — Media → Add New → upload the logo from the Slack
-   thread → click it → **Copy URL to clipboard**.
-4. **Add the snippet** — Code Snippets → **+ Add Snippet** → *Add Your Custom
+3. **Add the snippet** — Code Snippets → **+ Add Snippet** → *Add Your Custom
    Code (New Snippet)* → Code Type **HTML Snippet**.
    - Title: `Christmas closure pop-up 2026`
    - Paste the **whole** of `christmas-closure-popup.html` into the code box.
-   - In the `<script>` at the bottom, paste the logo URL between the quotes on
-     the `logoUrl:` line. Leave `approved: false` as it is.
+     Leave `approved: false` as it is.
    - Insertion: **Auto Insert**, Location **Site Wide Footer**.
    - Switch the snippet to **Active** and **Save Snippet**.
 
    Active is safe: with `approved: false` the public sees nothing.
-5. **Clear the cache** — the caching plugin (WP Rocket / LiteSpeed /
+4. **Clear the cache** — the caching plugin (WP Rocket / LiteSpeed /
    SiteGround Optimizer…) and Cloudflare if used.
-6. **Preview it on the live site**, on a laptop and a phone:
+5. **Preview it on the live site**, on a laptop and a phone:
    - `https://cygnethousedentalstudio.co.uk/?xmas-preview`
    - `https://cygnethousedentalstudio.co.uk/?xmas-preview=2026-12-31` — a date
      also shows which practice will be highlighted as on call that day.
@@ -68,9 +70,18 @@ It hides itself at 9am. Deactivate or delete the snippet whenever convenient.
   Autoptimize; if another optimiser is in use, exclude this snippet there.
 - The snippet saved as PHP or text instead of **HTML Snippet**.
 
+## Rebuilding it
+
+The snippet is generated: edit `tools/build-popup.py`, then run
+`python3 tools/build-popup.py` from the repo root. Its images live in
+`wordpress/assets/` (the logo with its cream background removed, and the two
+sprigs cut from the poster). The full-size logo files, transparent and on
+cream, are in `brand/`.
+
 ## Testing it here
 
 `node tools/verify-popup.mjs --shots` checks the date window, the approval
 switch, the preview link, the on-call highlight for every date, the WhatsApp
-and phone links, keyboard and closing behaviour, layout at seven screen sizes
+and phone links, keyboard and closing behaviour, the fit-to-screen scaling, layout at seven
+screen sizes
 inside a deliberately hostile theme stylesheet, and text contrast.

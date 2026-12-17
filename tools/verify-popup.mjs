@@ -200,11 +200,19 @@ for (const [w, h] of [[320, 640], [375, 667], [414, 896], [768, 1024], [1280, 80
     ? ok(`${w}px: fits the screen, nothing overflows, theme styles kept out (title ${r.titleSize})`)
     : bad(`${w}px: fits=${fits} clean=${clean} overflow=${r.wide.join(',')} ${JSON.stringify(r)}`);
   if (w >= 1280) {
-    // On a laptop the whole thing, emergency numbers included, fits without scrolling.
+    // The poster is taller than a laptop screen: on desktop it is scaled to
+    // fit (never below 80%), and only what is left over scrolls.
+    await p.waitForTimeout(900);   // web fonts in, fit() re-run
     const s = await p.evaluate(() => { const c = document.querySelector('#cyg-xmas .cyg-xmas__card');
-      return [c.scrollHeight, c.clientHeight]; });
-    s[0] <= s[1] + 1 ? ok(`${w}×${h}: everything visible without scrolling the pop-up`)
-                     : bad(`${w}×${h}: needs scrolling (${s[0]} > ${s[1]})`);
+      const r = c.getBoundingClientRect(), wa = document.querySelector('#cyg-xmas .cyg-xmas__wa').getBoundingClientRect();
+      return { zoom: +(c.style.zoom || 1), top: r.top, bottom: r.bottom, vh: innerHeight,
+        scrolls: c.scrollHeight > c.clientHeight + 1, waBottom: wa.bottom,
+        small: parseFloat(getComputedStyle(document.querySelector('#cyg-xmas .cyg-xmas__where')).fontSize) * +(c.style.zoom || 1) }; });
+    const inView = s.top >= 0 && s.bottom <= s.vh + 0.5 && s.waBottom <= s.bottom;
+    s.zoom >= 0.8 && s.small >= 11 && inView
+      ? ok(`${w}×${h}: scaled to ${Math.round(s.zoom * 100)}%, ${s.scrolls ? 'rest scrolls' : 'nothing to scroll'}; WhatsApp in view; smallest text ${s.small.toFixed(1)}px`)
+      : bad(`${w}×${h}: ${JSON.stringify(s)}`);
+    if (w === 1920 && s.scrolls) bad('1920×1080: should fit without scrolling');
   }
   if (SHOTS) { await p.waitForTimeout(500); await p.screenshot({ path: `.verify/popup-${w}.png` }); }
   await p.context().close();
@@ -221,7 +229,7 @@ console.log('\n\x1b[1mContrast\x1b[0m');
     const bg = el => { for (let n = el; n; n = n.parentElement) { const c = getComputedStyle(n).backgroundColor;
       if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255,255,255)'; };
     return [['title', '.cyg-xmas__title'], ['body text', '.cyg-xmas__text'], ['note', '.cyg-xmas__note'],
-            ['WhatsApp button', '.cyg-xmas__wa-main'], ['WhatsApp sub', '.cyg-xmas__wa-sub'],
+            ['WhatsApp button', '.cyg-xmas__wa-main'], ['WhatsApp number', '.cyg-xmas__wa-num'], ['WhatsApp sub', '.cyg-xmas__wa-sub'],
             ['practice name', '.cyg-xmas__where'], ['phone number', '.cyg-xmas__rota a'],
             ['on-call label', '.cyg-xmas__today'], ['today row', 'li.is-today .cyg-xmas__where']]
       .map(([n, s]) => { const el = document.querySelector('#cyg-xmas ' + s); const cs = getComputedStyle(el);
