@@ -113,6 +113,13 @@ HTML = r'''<!-- ================================================================
   margin:0; padding:0; border:0; text-transform:none; letter-spacing:normal;
   text-shadow:none; background:none; float:none; box-shadow:none;
 }
+/* The live theme's CSS reset puts font-family:Poppins on almost every element
+(div, p, span, ul, li…), which beats plain inheritance. Pin every element
+inside the pop-up back to its own fonts; the class rules below then choose
+serif or sans per element. */
+#cyg-xmas *{font-family:inherit}
+#cyg-xmas p, #cyg-xmas span, #cyg-xmas strong, #cyg-xmas i, #cyg-xmas ul, #cyg-xmas li, #cyg-xmas h2{font-weight:inherit; color:inherit}
+#cyg-xmas strong{font-weight:700}
 #cyg-xmas a, #cyg-xmas button{all:unset; box-sizing:border-box; cursor:pointer}
 #cyg-xmas a:focus-visible, #cyg-xmas button:focus-visible{outline:3px solid var(--cx-ink); outline-offset:3px; border-radius:6px}
 

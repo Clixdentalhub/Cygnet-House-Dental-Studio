@@ -37,7 +37,11 @@ ul{padding-left:60px;list-style:square;margin:40px}
 li{margin:20px 0;padding:10px}
 img{border:8px solid red;padding:10px}
 hr{height:20px;background:#f0f;border:0;margin:50px}
-strong{color:#f0f}
+strong{color:#f0f;font-weight:300}
+p{font-family:Poppins,"Courier New",monospace}
+span{font-family:Impact,sans-serif;color:#0ff}
+/* the live theme's reset pattern: a face on every element, lists included */
+html,body,div,span,p,ul,ol,li,strong,i,h2,a{font-family:"Times New Roman",serif}
 `;
 
 function page(approved) {
@@ -215,6 +219,29 @@ for (const [w, h] of [[320, 640], [375, 667], [414, 896], [768, 1024], [1280, 80
     if (w === 1920 && s.scrolls) bad('1920×1080: should fit without scrolling');
   }
   if (SHOTS) { await p.waitForTimeout(500); await p.screenshot({ path: `.verify/popup-${w}.png` }); }
+  await p.context().close();
+}
+
+/* ------------------------------------------------ fonts */
+// The live theme sets p{font-family:Poppins}; the hostile theme above does the
+// same and worse to p and span. Every element must keep the poster's face.
+console.log('\n\x1b[1mFonts (theme overrides kept out)\x1b[0m');
+{
+  const p = await open(URL_DRAFT + '?xmas-preview=2026-12-26', '2026-12-17T12:00:00Z');
+  const want = { '.cyg-xmas__title':'Playfair', '.cyg-xmas__lead':'Playfair', '.cyg-xmas__text':'Montserrat',
+    '.cyg-xmas__treatments span':'Montserrat', '.cyg-xmas__wa-main':'Montserrat', '.cyg-xmas__wa-num':'Playfair',
+    '.cyg-xmas__note':'Montserrat', '.cyg-xmas__note strong':'Montserrat', '.cyg-xmas__h':'Playfair', '.cyg-xmas__hours':'Montserrat',
+    '.cyg-xmas__hours strong':'Montserrat', '.cyg-xmas__when strong':'Playfair', '.cyg-xmas__where':'Montserrat',
+    '.cyg-xmas__today':'Montserrat', '.cyg-xmas__rota a':'Playfair', '.cyg-xmas__sign span span':'Playfair' };
+  const got = await p.evaluate(w => Object.entries(w).map(([sel, face]) => {
+    const cs = getComputedStyle(document.querySelector('#cyg-xmas ' + sel));
+    return [sel, face, cs.fontFamily.split(',')[0].replace(/"/g, ''), cs.color];
+  }), want);
+  const wrong = got.filter(([, face, fam]) => !fam.includes(face));
+  wrong.length ? bad('theme font leaked in: ' + wrong.map(([s, f, g]) => `${s} is ${g}, want ${f}`).join('; '))
+               : ok(`all ${got.length} text styles keep the poster's typefaces under a theme that restyles p and span`);
+  const cyan = got.filter(([, , , c]) => c === 'rgb(0, 255, 255)');
+  cyan.length ? bad('theme span colour leaked into: ' + cyan.map(x => x[0]).join(', ')) : ok('theme span colours kept out');
   await p.context().close();
 }
 
