@@ -1,0 +1,286 @@
+<!-- ==========================================================================
+     Cygnet House Dental Studio — Christmas closure pop-up (2026/27)
+
+     HOW TO INSTALL: paste this WHOLE file into WPCode as an "HTML Snippet",
+     insert location "Site Wide Footer". Full steps: wordpress/README.md.
+
+     WHAT TO EDIT (all in CONFIG inside the <script> at the bottom):
+       approved   false until Rose approves the wording. While false the pop-up
+                  only appears in preview (see below) — never to the public.
+       showFrom   3pm Wed 23 Dec 2026 — the practice's last hour.
+       showUntil  9am Mon 4 Jan 2027 — the practice reopens.
+       logoUrl    paste the new logo's URL from the Media Library.
+     Wording, numbers and practice names are plain text in the HTML below.
+
+     PREVIEW on the live site (works whatever the date or approval):
+       https://cygnethousedentalstudio.co.uk/?xmas-preview
+       https://cygnethousedentalstudio.co.uk/?xmas-preview=2026-12-26
+       (a date also highlights whichever practice is on call that day)
+
+     Both ends of the window are GMT, which is UK time in December/January.
+     ========================================================================== -->
+<div id="cyg-xmas" class="cyg-xmas" hidden>
+  <div class="cyg-xmas__backdrop" data-cyg-close></div>
+  <div class="cyg-xmas__card" role="dialog" aria-modal="true" aria-labelledby="cyg-xmas-title" tabindex="-1">
+    <button type="button" class="cyg-xmas__x" data-cyg-close aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <img class="cyg-xmas__logo" alt="Cygnet House Dental Studio" hidden>
+    <h2 class="cyg-xmas__title" id="cyg-xmas-title">Christmas at Cygnet House</h2>
+    <p class="cyg-xmas__treatments"><span>Dental implants</span> <span><i aria-hidden="true">•</i> Composite bonding</span> <span><i aria-hidden="true">•</i> Invisalign</span></p>
+
+    <div class="cyg-xmas__cols">
+    <div class="cyg-xmas__col">
+    <p class="cyg-xmas__lead">Enquire while we&rsquo;re closed</p>
+    <p class="cyg-xmas__text">Send your name and the treatment you&rsquo;re interested in. Our team will follow up with you.</p>
+    <!-- Opens WhatsApp with a message already started. Number and message are
+         in the two data- attributes; href is the fallback if JS is blocked. -->
+    <a class="cyg-xmas__wa" href="https://wa.me/447822002780" target="_blank" rel="noopener"
+       data-wa-number="447822002780"
+       data-wa-text="Hi Cygnet House Dental Studio, I&rsquo;d like to book a free consultation.&#10;My name is: &#10;Treatment I&rsquo;m interested in: ">
+      <span class="cyg-xmas__wa-main">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        WhatsApp us &middot; 07822&nbsp;002780
+      </span>
+      <span class="cyg-xmas__wa-sub">For your FREE consultation</span>
+    </a>
+    <p class="cyg-xmas__note">Treatment enquiries only &mdash; <strong>not for emergencies</strong></p>
+
+    <hr class="cyg-xmas__rule">
+    <p class="cyg-xmas__h">Christmas opening hours</p>
+    <p class="cyg-xmas__hours">Closing: <strong>3pm, Wednesday 23 December 2026</strong><br>Reopening: <strong>Monday 4 January 2027</strong></p>
+
+    </div>
+    <hr class="cyg-xmas__rule cyg-xmas__rule--split">
+    <div class="cyg-xmas__col">
+    <p class="cyg-xmas__lead">Need urgent dental care?</p>
+    <p class="cyg-xmas__text">Please call the on-call practice for your date:</p>
+    <!-- data-from / data-to are UK dates, inclusive. The row for today gets an
+         "On call today" label automatically. -->
+    <ul class="cyg-xmas__rota">
+      <li data-from="2026-12-24" data-to="2026-12-29">
+        <span class="cyg-xmas__when"><strong>24&ndash;29 December</strong><span class="cyg-xmas__where">The Private Dental Centre</span></span>
+        <a href="tel:+447554891670" aria-label="Call The Private Dental Centre on 07554 891670">07554&nbsp;891670</a>
+      </li>
+      <li data-from="2026-12-30" data-to="2027-01-01">
+        <span class="cyg-xmas__when"><strong>30 December&ndash;1 January</strong><span class="cyg-xmas__where">Stressless Dental Centre</span></span>
+        <a href="tel:+447767078762" aria-label="Call Stressless Dental Centre on 07767 078762">07767&nbsp;078762</a>
+      </li>
+      <li data-from="2027-01-02" data-to="2027-01-03">
+        <span class="cyg-xmas__when"><strong>2&ndash;3 January</strong><span class="cyg-xmas__where">Broadbank Dental</span></span>
+        <a href="tel:+447740411976" aria-label="Call Broadbank Dental on 07740 411976">07740&nbsp;411976</a>
+      </li>
+    </ul>
+    </div>
+    </div>
+
+    <p class="cyg-xmas__sign">Wishing you a merry Christmas &amp; a happy New Year</p>
+  </div>
+</div>
+
+<style>
+/* Everything is scoped to #cyg-xmas and sized in px, so the theme's own
+   styles and root font size cannot reach in and rearrange it. */
+#cyg-xmas, #cyg-xmas *{box-sizing:border-box}
+#cyg-xmas[hidden]{display:none !important}
+#cyg-xmas{
+  --cx-cream:#F8F4EC; --cx-cream-2:#F1EADC; --cx-brown:#3A2A1F; --cx-brown-2:#6B5646;
+  --cx-gold:#B08D57; --cx-gold-line:#D9C7A3; --cx-sage:#56704F; --cx-sage-dark:#465D40;
+  --cx-serif:"Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --cx-sans:"Montserrat","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  position:fixed; inset:0; z-index:2147483000;
+  display:flex; align-items:center; justify-content:center; padding:12px;
+}
+#cyg-xmas h2, #cyg-xmas p, #cyg-xmas ul, #cyg-xmas li, #cyg-xmas hr, #cyg-xmas img{
+  margin:0; padding:0; border:0; text-transform:none; letter-spacing:normal;
+  text-shadow:none; background:none; float:none;
+}
+#cyg-xmas a, #cyg-xmas button{all:unset; box-sizing:border-box; cursor:pointer}
+#cyg-xmas a:focus-visible, #cyg-xmas button:focus-visible{outline:3px solid var(--cx-brown); outline-offset:3px; border-radius:6px}
+
+#cyg-xmas .cyg-xmas__backdrop{position:absolute; inset:0; background:rgba(42,30,22,.6)}
+#cyg-xmas .cyg-xmas__card:focus{outline:none}
+#cyg-xmas .cyg-xmas__card{
+  position:relative; width:100%; max-width:540px; max-height:calc(100% - 8px);
+  overflow-y:auto; overscroll-behavior:contain;
+  background:var(--cx-cream); color:var(--cx-brown);
+  border:1px solid var(--cx-gold-line); border-radius:16px;
+  box-shadow:0 24px 64px rgba(30,20,12,.35);
+  padding:30px 32px 24px; text-align:center;
+  font-family:var(--cx-sans); font-size:16px; line-height:1.5;
+}
+#cyg-xmas .cyg-xmas__x{
+  position:absolute; top:10px; right:10px; width:44px; height:44px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; color:var(--cx-brown);
+}
+#cyg-xmas .cyg-xmas__x:hover{background:var(--cx-cream-2)}
+#cyg-xmas .cyg-xmas__logo{display:block; max-height:76px; max-width:160px; width:auto; height:auto; margin:0 auto 14px}
+#cyg-xmas .cyg-xmas__logo[hidden]{display:none}
+#cyg-xmas .cyg-xmas__title{
+  font-family:var(--cx-serif); font-size:32px; line-height:1.15; font-weight:600; color:var(--cx-brown);
+  padding:0 28px 12px; margin-bottom:12px; border-bottom:1px solid var(--cx-gold);
+  text-wrap:balance;
+}
+#cyg-xmas .cyg-xmas__treatments{font-size:14px; font-weight:700; color:var(--cx-brown); margin-bottom:14px; text-wrap:balance}
+#cyg-xmas .cyg-xmas__treatments > span{white-space:nowrap}
+#cyg-xmas .cyg-xmas__treatments i{font-style:normal; color:var(--cx-gold); padding:0 4px}
+#cyg-xmas .cyg-xmas__lead{font-family:var(--cx-serif); font-style:italic; font-size:26px; line-height:1.2; color:var(--cx-brown); margin-bottom:6px; text-wrap:balance}
+#cyg-xmas .cyg-xmas__text{font-size:15px; color:var(--cx-brown-2); margin-bottom:14px; text-wrap:balance}
+#cyg-xmas .cyg-xmas__wa{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  width:100%; padding:14px 16px; border-radius:12px;
+  background:var(--cx-sage); color:#fff; text-decoration:none;
+  font-family:var(--cx-sans); transition:background .15s;
+}
+#cyg-xmas .cyg-xmas__wa:hover{background:var(--cx-sage-dark)}
+#cyg-xmas .cyg-xmas__wa-main{display:flex; align-items:center; gap:8px; font-size:19px; font-weight:700; line-height:1.3}
+#cyg-xmas .cyg-xmas__wa-sub{font-size:15px; font-weight:600; line-height:1.3}
+#cyg-xmas .cyg-xmas__note{font-size:13px; color:var(--cx-brown-2); margin:10px 0 0}
+#cyg-xmas .cyg-xmas__note strong{color:var(--cx-brown)}
+#cyg-xmas .cyg-xmas__rule{height:1px; background:var(--cx-gold-line); margin:18px 0}
+#cyg-xmas .cyg-xmas__h{font-family:var(--cx-serif); font-size:24px; line-height:1.2; color:var(--cx-brown); margin-bottom:6px}
+#cyg-xmas .cyg-xmas__hours{font-size:15px; color:var(--cx-brown-2)}
+#cyg-xmas .cyg-xmas__hours strong{color:var(--cx-brown)}
+#cyg-xmas .cyg-xmas__rota{list-style:none; text-align:left; margin-top:4px}
+#cyg-xmas .cyg-xmas__rota li{
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 16px;
+  padding:10px; border-top:1px solid var(--cx-gold-line);
+}
+#cyg-xmas .cyg-xmas__rota li:last-child{border-bottom:1px solid var(--cx-gold-line)}
+#cyg-xmas .cyg-xmas__rota li.is-today{background:var(--cx-cream-2); border-radius:8px}
+#cyg-xmas .cyg-xmas__when{display:flex; flex-direction:column}
+#cyg-xmas .cyg-xmas__when strong{font-family:var(--cx-serif); font-size:18px; line-height:1.25; color:var(--cx-brown)}
+#cyg-xmas .cyg-xmas__where{font-size:14px; color:var(--cx-brown-2)}
+#cyg-xmas .cyg-xmas__today{
+  display:inline-block; align-self:flex-start; margin-top:4px; padding:2px 8px; border-radius:999px;
+  background:var(--cx-sage); color:#fff; font-size:12px; font-weight:700; line-height:1.4;
+}
+#cyg-xmas .cyg-xmas__rota a{
+  font-family:var(--cx-serif); font-size:22px; font-weight:700; color:var(--cx-brown);
+  white-space:nowrap; text-decoration:underline; text-decoration-color:var(--cx-gold);
+  text-decoration-thickness:2px; text-underline-offset:4px; padding:6px 0;
+}
+#cyg-xmas .cyg-xmas__sign{font-family:var(--cx-serif); font-style:italic; font-size:18px; color:var(--cx-brown); margin-top:18px; text-wrap:balance}
+
+/* Wide screens: enquiries and hours on the left, the urgent-care rota on the
+   right, so the emergency numbers are never below the fold on a laptop. */
+@media (min-width:900px){
+  #cyg-xmas .cyg-xmas__card{max-width:880px; padding:30px 36px 24px}
+  #cyg-xmas .cyg-xmas__cols{display:grid; grid-template-columns:1fr 1px 1fr; gap:0 32px; align-items:start}
+  #cyg-xmas .cyg-xmas__rule--split{width:1px; height:auto; align-self:stretch; margin:0}
+  #cyg-xmas .cyg-xmas__sign{margin-top:22px; padding-top:16px; border-top:1px solid var(--cx-gold-line)}
+}
+@media (max-width:480px){
+  #cyg-xmas .cyg-xmas__card{padding:30px 18px 22px}
+  #cyg-xmas .cyg-xmas__title{font-size:26px; padding:0 34px 12px}
+  #cyg-xmas .cyg-xmas__lead{font-size:23px}
+  #cyg-xmas .cyg-xmas__hours strong{display:block}
+  #cyg-xmas .cyg-xmas__hours br{display:none}
+  /* Bullets can't avoid starting or ending a wrapped line, so on phones the
+     three treatments become small outlined labels that wrap cleanly. */
+  #cyg-xmas .cyg-xmas__treatments{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
+  #cyg-xmas .cyg-xmas__treatments i{display:none}
+  #cyg-xmas .cyg-xmas__treatments > span{border:1px solid var(--cx-gold-line); border-radius:999px; padding:3px 10px; font-size:13px}
+  #cyg-xmas .cyg-xmas__wa-main{font-size:17px}
+  #cyg-xmas .cyg-xmas__rota li{grid-template-columns:1fr}
+  #cyg-xmas .cyg-xmas__rota a{font-size:21px; justify-self:start}
+}
+@media (prefers-reduced-motion:no-preference){
+  #cyg-xmas .cyg-xmas__backdrop{animation:cyg-xmas-fade .25s ease-out}
+  #cyg-xmas .cyg-xmas__card{animation:cyg-xmas-rise .3s cubic-bezier(.2,.8,.2,1)}
+  @keyframes cyg-xmas-fade{from{opacity:0}}
+  @keyframes cyg-xmas-rise{from{opacity:0; transform:translateY(16px)}}
+}
+</style>
+
+<!-- The attributes stop caching/optimisation plugins (WP Rocket, LiteSpeed,
+     Autoptimize) from delaying this script until the visitor moves the mouse. -->
+<script data-no-optimize="1" data-no-defer="1" data-cfasync="false" nowprocket>
+(function () {
+  var CONFIG = {
+    approved:     false,                    // true once Rose approves the wording
+    showFrom:     '2026-12-23T15:00:00Z',   // 3pm Wed 23 Dec (GMT = UK time)
+    showUntil:    '2027-01-04T09:00:00Z',   // 9am Mon 4 Jan, practice reopens
+    previewParam: 'xmas-preview',
+    logoUrl:      ''                        // new logo URL from the Media Library
+  };
+
+  var root = document.getElementById('cyg-xmas');
+  if (!root) return;
+  var card = root.querySelector('.cyg-xmas__card');
+
+  var match = new RegExp('[?&]' + CONFIG.previewParam + '(?:=([^&]*))?(?:&|$)').exec(location.search);
+  var preview = !!match;
+  var KEY = 'cygXmasDismissed';
+  var dismissed = false;
+  try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  var now = Date.now();
+  var inWindow = now >= Date.parse(CONFIG.showFrom) && now < Date.parse(CONFIG.showUntil);
+  if (!preview && !(CONFIG.approved && inWindow && !dismissed)) return;
+
+  if (CONFIG.logoUrl) {
+    var logo = root.querySelector('.cyg-xmas__logo');
+    logo.src = CONFIG.logoUrl;
+    logo.hidden = false;
+  }
+
+  root.querySelectorAll('[data-wa-number]').forEach(function (a) {
+    a.href = 'https://wa.me/' + a.getAttribute('data-wa-number') +
+             '?text=' + encodeURIComponent(a.getAttribute('data-wa-text') || '');
+  });
+
+  /* Highlight today's on-call practice. "Today" is the UK date, whatever the
+     visitor's own time zone; a preview date (?xmas-preview=2026-12-26) stands
+     in for it so each row can be checked before the day. */
+  var today = (match && /^\d{4}-\d{2}-\d{2}$/.test(match[1] || '')) ? match[1] : null;
+  if (!today) {
+    try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date()); }
+    catch (e) { today = new Date().toISOString().slice(0, 10); }
+  }
+  root.querySelectorAll('.cyg-xmas__rota li').forEach(function (li) {
+    if (today >= li.getAttribute('data-from') && today <= li.getAttribute('data-to')) {
+      li.classList.add('is-today');
+      var tag = document.createElement('span');
+      tag.className = 'cyg-xmas__today';
+      tag.textContent = 'On call today';
+      li.querySelector('.cyg-xmas__when').appendChild(tag);
+    }
+  });
+
+  var lastFocus = null, prevOverflow = '';
+  function focusables() {
+    return Array.prototype.slice.call(card.querySelectorAll('a[href], button'))
+      .filter(function (el) { return el.offsetParent !== null; });
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(); if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (document.activeElement === card) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    root.hidden = false;
+    document.addEventListener('keydown', onKey);
+    card.focus();   // the dialog itself; the × ring appears only once someone tabs
+  }
+  function close() {
+    root.hidden = true;
+    document.documentElement.style.overflow = prevOverflow;
+    document.removeEventListener('keydown', onKey);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}   // once per visit
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  root.querySelectorAll('[data-cyg-close]').forEach(function (el) {
+    el.addEventListener('click', close);
+  });
+  open();
+})();
+</script>
