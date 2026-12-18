@@ -45,8 +45,10 @@ html,body,div,span,p,ul,ol,li,strong,i,h2,a{font-family:"Times New Roman",serif}
 `;
 
 function page(approved) {
-  const snip = approved ? SNIPPET.replace("approved:     false", "approved:     true") : SNIPPET;
-  if (approved && snip === SNIPPET) throw new Error('could not flip approved');
+  // Set the switch explicitly either way, so both states stay tested
+  // whichever one the shipped snippet carries.
+  const snip = SNIPPET.replace(/approved:\s+(true|false),/, `approved:     ${approved},`);
+  if (!/approved:\s+(true|false),/.test(SNIPPET)) throw new Error('approved switch not found');
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cygnet House</title><style>${HOSTILE_THEME}</style></head><body>
 <header><a href="#">Home</a> <button>Book now</button></header>
